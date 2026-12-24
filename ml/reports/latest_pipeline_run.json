@@ -1,0 +1,19 @@
+{
+  "pipeline_name": "logipredict-mlops-training-pipeline",
+  "completed_at": "2026-12-07T12:08:02.759523+00:00",
+  "promotion_gate": {
+    "passed": true,
+    "criteria": {
+      "min_roc_auc": 0.7,
+      "min_f1": 0.65
+    },
+    "observed": {
+      "roc_auc": 0.774203791493537,
+      "f1_score": 0.6997876857749469
+    },
+    "reason": "Candidate meets all promotion thresholds."
+  },
+  "mlflow_run_id": "dc5f52a05bf24b4ab808ab9b3283e979",
+  "model_version": "1",
+  "status": "success"
+}

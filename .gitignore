@@ -1,0 +1,43 @@
+# Environments & secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data & large artifacts (managed by DVC / local storage)
+archive/*.csv
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+ml/models/*.joblib
+mlflow.db
+logipredict_dev.db
+*.db-wal
+*.db-shm
+mlruns/
+mlartifacts/
+.prefect/
+.dvc/site_cache/
+
+# Local presentation & Word/PDF documentation (excluded from remote push)
+docs/
+
+# Node-RED runtime state & credentials
+automation/node-red/.config.*
+automation/node-red/.*.backup
+automation/node-red/flows_cred.json
+
+# Node / Frontend / Mobile
+node_modules/
+frontend/dist/
+mobile/.expo/
+mobile/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

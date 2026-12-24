@@ -1,0 +1,180 @@
+[
+    {
+        "id": "logipredict-tab-1",
+        "type": "tab",
+        "label": "LogiPredict AI Alerts",
+        "disabled": false,
+        "info": "Receives real-time operational events from FastAPI (NODE_RED_WEBHOOK_URL) and routes high-risk shipment, failed Prefect pipeline, and model performance warning alerts."
+    },
+    {
+        "id": "3371e715c6760c7b",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "lp-http-in",
+        "type": "http in",
+        "z": "logipredict-tab-1",
+        "name": "FastAPI Webhook (/webhook/logipredict)",
+        "url": "/webhook/logipredict",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 200,
+        "y": 160,
+        "wires": [
+            [
+                "lp-event-switch",
+                "lp-http-ack"
+            ]
+        ]
+    },
+    {
+        "id": "lp-http-ack",
+        "type": "http response",
+        "z": "logipredict-tab-1",
+        "name": "200 OK Ack",
+        "statusCode": "200",
+        "headers": {},
+        "x": 450,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "lp-event-switch",
+        "type": "switch",
+        "z": "logipredict-tab-1",
+        "name": "Route by event_type",
+        "property": "payload.event_type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "high_risk_shipment",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "pipeline_failed",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "model_performance_warning",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 3,
+        "x": 470,
+        "y": 160,
+        "wires": [
+            [
+                "lp-fn-high-risk"
+            ],
+            [
+                "lp-fn-pipeline-fail"
+            ],
+            [
+                "lp-fn-model-warn"
+            ]
+        ]
+    },
+    {
+        "id": "lp-fn-high-risk",
+        "type": "function",
+        "z": "logipredict-tab-1",
+        "name": "Format High-Risk Shipment Alert",
+        "func": "const p = msg.payload || {};\nmsg.payload = {\n  channel: 'logistics-high-risk',\n  severity: p.severity || 'critical',\n  title: p.title || 'High Delay Risk Shipment',\n  message: p.message || '',\n  shipment_id: p.shipment_id || null,\n  prediction_id: p.prediction_id || null,\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 760,
+        "y": 110,
+        "wires": [
+            [
+                "lp-debug-high-risk"
+            ]
+        ]
+    },
+    {
+        "id": "lp-fn-pipeline-fail",
+        "type": "function",
+        "z": "logipredict-tab-1",
+        "name": "Format Failed Prefect Pipeline Alert",
+        "func": "const p = msg.payload || {};\nmsg.payload = {\n  channel: 'mlops-pipeline-alerts',\n  severity: 'critical',\n  title: p.title || 'Prefect Pipeline Failed',\n  message: p.message || 'Check Prefect & FastAPI logs.',\n  extra_data: p.extra_data || {},\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 770,
+        "y": 165,
+        "wires": [
+            [
+                "lp-debug-pipeline"
+            ]
+        ]
+    },
+    {
+        "id": "lp-fn-model-warn",
+        "type": "function",
+        "z": "logipredict-tab-1",
+        "name": "Format Model Performance Warning",
+        "func": "const p = msg.payload || {};\nmsg.payload = {\n  channel: 'mlops-model-warnings',\n  severity: 'warning',\n  title: p.title || 'Model Performance Warning',\n  message: p.message || 'Candidate model failed promotion gate.',\n  extra_data: p.extra_data || {},\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 770,
+        "y": 220,
+        "wires": [
+            [
+                "lp-debug-model"
+            ]
+        ]
+    },
+    {
+        "id": "lp-debug-high-risk",
+        "type": "debug",
+        "z": "logipredict-tab-1",
+        "name": "High-Risk Shipment Log",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1050,
+        "y": 110,
+        "wires": []
+    },
+    {
+        "id": "lp-debug-pipeline",
+        "type": "debug",
+        "z": "logipredict-tab-1",
+        "name": "Prefect Failure Log",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1040,
+        "y": 165,
+        "wires": []
+    },
+    {
+        "id": "lp-debug-model",
+        "type": "debug",
+        "z": "logipredict-tab-1",
+        "name": "Model Warning Log",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1040,
+        "y": 220,
+        "wires": []
+    }
+]

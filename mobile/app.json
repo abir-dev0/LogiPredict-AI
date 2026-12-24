@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "LogiPredict AI",
+    "slug": "logipredict-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.logipredict.mobile"
+    },
+    "android": {
+      "package": "ai.logipredict.mobile",
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#1E3A8A"
+        }
+      ],
+      "expo-asset",
+      "expo-status-bar"
+    ]
+  }
+}

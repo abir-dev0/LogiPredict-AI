@@ -1,0 +1,11 @@
+{
+  "raw_rows": 180519,
+  "cleaned_rows": 180519,
+  "train_rows": 138062,
+  "val_rows": 19679,
+  "test_rows": 22778,
+  "train_late_rate": 0.5491228578464747,
+  "val_late_rate": 0.5424056100411606,
+  "test_late_rate": 0.5483361137940118,
+  "n_model_input_features": 27
+}

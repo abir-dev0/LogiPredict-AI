@@ -1,0 +1,108 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: logipredict_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-logipredict}
+      POSTGRES_USER: ${POSTGRES_USER:-logipredict}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-logipredict_dev_pass}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-logipredict} -d ${POSTGRES_DB:-logipredict}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - logipredict_net
+
+  mlflow:
+    image: python:3.11-slim
+    container_name: logipredict_mlflow
+    command: >
+      sh -c "pip install --no-cache-dir mlflow>=2.18.0 &&
+      mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts"
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    networks:
+      - logipredict_net
+
+  prefect:
+    image: prefecthq/prefect:3-latest
+    container_name: logipredict_prefect
+    command: prefect server start --host 0.0.0.0 --port 4200
+    ports:
+      - "4200:4200"
+    volumes:
+      - prefect_data:/root/.prefect
+    networks:
+      - logipredict_net
+
+  node-red:
+    image: nodered/node-red:latest
+    container_name: logipredict_nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./automation/node-red/flows.json:/data/flows.json
+      - nodered_data:/data
+    networks:
+      - logipredict_net
+
+  fastapi:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: logipredict_fastapi
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+      node-red:
+        condition: service_started
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-env-32-byte-secret-key}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-logipredict}:${POSTGRES_PASSWORD:-logipredict_dev_pass}@postgres:5432/${POSTGRES_DB:-logipredict}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PREFECT_API_URL: http://prefect:4200/api
+      NODE_RED_WEBHOOK_URL: http://node-red:1880/webhook/logipredict
+      HIGH_RISK_THRESHOLD: ${HIGH_RISK_THRESHOLD:-0.70}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./ml/models:/app/ml/models
+      - ./ml/reports:/app/ml/reports
+      - ./data/processed:/app/data/processed
+    networks:
+      - logipredict_net
+
+  react-web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: logipredict_web
+    depends_on:
+      - fastapi
+    ports:
+      - "3000:80"
+    networks:
+      - logipredict_net
+
+volumes:
+  postgres_data:
+  mlflow_data:
+  prefect_data:
+  nodered_data:
+
+networks:
+  logipredict_net:
+    driver: bridge

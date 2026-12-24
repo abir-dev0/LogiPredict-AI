@@ -1,0 +1,153 @@
+{
+  "model_name": "gradient_boosting",
+  "sample_size": 1500,
+  "base_value": 0.569165688784746,
+  "top_business_features": [
+    {
+      "feature": "Shipping Mode",
+      "mean_abs_shap": 1.271382355393383
+    },
+    {
+      "feature": "Days for shipment (scheduled)",
+      "mean_abs_shap": 0.7105631513116191
+    },
+    {
+      "feature": "Type",
+      "mean_abs_shap": 0.435133081210474
+    },
+    {
+      "feature": "order_hour",
+      "mean_abs_shap": 0.19711242065009743
+    },
+    {
+      "feature": "Order Country",
+      "mean_abs_shap": 0.07815438962613452
+    },
+    {
+      "feature": "Latitude",
+      "mean_abs_shap": 0.056446815364791035
+    },
+    {
+      "feature": "Longitude",
+      "mean_abs_shap": 0.04277681762115207
+    },
+    {
+      "feature": "Order Region",
+      "mean_abs_shap": 0.04176245818909459
+    },
+    {
+      "feature": "Customer State",
+      "mean_abs_shap": 0.029170594283018426
+    },
+    {
+      "feature": "Benefit per order",
+      "mean_abs_shap": 0.018545849795411014
+    },
+    {
+      "feature": "order_month",
+      "mean_abs_shap": 0.01846150897900141
+    },
+    {
+      "feature": "unit_revenue",
+      "mean_abs_shap": 0.018058525477531964
+    },
+    {
+      "feature": "Customer Segment",
+      "mean_abs_shap": 0.016918121162686338
+    },
+    {
+      "feature": "order_dayofweek",
+      "mean_abs_shap": 0.013790094263356159
+    },
+    {
+      "feature": "Market",
+      "mean_abs_shap": 0.009725193059865779
+    }
+  ],
+  "top_encoded_features": [
+    {
+      "feature": "Shipping Mode_First Class",
+      "mean_abs_shap": 1.1137783730420356
+    },
+    {
+      "feature": "Days for shipment (scheduled)",
+      "mean_abs_shap": 0.7105631513116191
+    },
+    {
+      "feature": "Type_TRANSFER",
+      "mean_abs_shap": 0.4125452143493072
+    },
+    {
+      "feature": "order_hour",
+      "mean_abs_shap": 0.19711242065009743
+    },
+    {
+      "feature": "Shipping Mode_Second Class",
+      "mean_abs_shap": 0.1458741389607616
+    },
+    {
+      "feature": "Latitude",
+      "mean_abs_shap": 0.056446815364791035
+    },
+    {
+      "feature": "Longitude",
+      "mean_abs_shap": 0.04277681762115207
+    },
+    {
+      "feature": "Benefit per order",
+      "mean_abs_shap": 0.018545849795411014
+    },
+    {
+      "feature": "order_month",
+      "mean_abs_shap": 0.01846150897900141
+    },
+    {
+      "feature": "unit_revenue",
+      "mean_abs_shap": 0.018058525477531964
+    },
+    {
+      "feature": "order_dayofweek",
+      "mean_abs_shap": 0.013790094263356159
+    },
+    {
+      "feature": "Order Region_Western Europe",
+      "mean_abs_shap": 0.013151155428730224
+    },
+    {
+      "feature": "Type_PAYMENT",
+      "mean_abs_shap": 0.012325484540027971
+    },
+    {
+      "feature": "Shipping Mode_Same Day",
+      "mean_abs_shap": 0.01172984339058575
+    },
+    {
+      "feature": "Order Country_Alemania",
+      "mean_abs_shap": 0.009188913010847965
+    },
+    {
+      "feature": "Sales per customer",
+      "mean_abs_shap": 0.008061720018894845
+    },
+    {
+      "feature": "discount_to_sales_ratio",
+      "mean_abs_shap": 0.007930486556090147
+    },
+    {
+      "feature": "Customer Segment_Corporate",
+      "mean_abs_shap": 0.007908089722123462
+    },
+    {
+      "feature": "Sales",
+      "mean_abs_shap": 0.007556462356798309
+    },
+    {
+      "feature": "Order Country_Italia",
+      "mean_abs_shap": 0.007430990986102805
+    }
+  ],
+  "figures": {
+    "global_importance": "ml\\reports\\shap_global_importance.png",
+    "beeswarm": "ml\\reports\\shap_beeswarm.png"
+  }
+}

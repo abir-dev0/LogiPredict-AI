@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #060b18;
+    background-image:
+      radial-gradient(at 14% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+      radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.1) 0px, transparent 45%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  select option {
+    background-color: #0b1224;
+    color: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060b18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.38);
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-[24px] border border-white/[0.08] bg-[#0D1528]/85 backdrop-blur-xl transition-all duration-300;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 18px 40px -22px rgba(2, 6, 23, 0.85);
+  }
+
+  .card-surface:hover {
+    border-color: rgba(96, 165, 250, 0.24);
+  }
+
+  .card-dark {
+    @apply rounded-[24px] border border-blue-400/20 text-white transition-all duration-300;
+    background: linear-gradient(145deg, #0b1633 0%, #112452 55%, #16316e 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.08) inset,
+      0 22px 48px -20px rgba(37, 99, 235, 0.35);
+  }
+
+  .input-modern {
+    @apply w-full rounded-xl border border-white/10 bg-[#081021]/90 px-3.5 py-2.5 text-sm text-slate-100 transition-all placeholder:text-slate-500 hover:border-white/20 focus:border-blue-500 focus:bg-[#0B152C] focus:outline-none focus:ring-4 focus:ring-blue-500/15;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.98] disabled:opacity-60;
+    box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-medium text-slate-200 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.1] hover:text-white active:scale-[0.98];
+  }
+}
+
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(70px, 45px, 0) scale(1.12);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-80px, -50px, 0) scale(0.95);
+  }
+}
+
+@keyframes orbDriftC {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(45px, -65px, 0) scale(1.1);
+  }
+}
+
+@keyframes routeFlow {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 16s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 20s ease-in-out infinite;
+}
+
+.animate-orb-c {
+  animation: orbDriftC 18s ease-in-out infinite;
+}
+
+.animate-route-flow {
+  stroke-dasharray: 12 18;
+  animation: routeFlow 22s linear infinite;
+}
+
+.animate-route-flow-slow {
+  stroke-dasharray: 8 22;
+  animation: routeFlow 30s linear infinite reverse;
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 3.6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 {
+  animation-delay: 50ms;
+}
+
+.stagger-2 {
+  animation-delay: 110ms;
+}
+
+.stagger-3 {
+  animation-delay: 170ms;
+}
+
+.stagger-4 {
+  animation-delay: 230ms;
+}

@@ -1,0 +1,53 @@
+data:
+  raw_path: archive/DataCoSupplyChainDataset.csv
+  encoding: latin1
+  processed_dir: data/processed
+  test_size: 0.2
+  val_size: 0.1
+  split_strategy: chronological_order_id
+
+features:
+  target_classification: Late_delivery_risk
+  target_regression: Days for shipping (real)
+  id_column: Order Item Id
+  group_column: Order Id
+  order_date_column: order date (DateOrders)
+  # Strict prediction-time exclusion list (leakage, post-outcome, 100%-null, constant, or PII)
+  excluded_columns:
+    - Delivery Status
+    - Days for shipping (real)
+    - shipping date (DateOrders)
+    - Order Status
+    - Product Description
+    - Order Zipcode
+    - Customer Email
+    - Customer Password
+    - Customer Fname
+    - Customer Lname
+    - Customer Street
+    - Product Image
+    - Product Status
+    - Customer Id
+    - Order Customer Id
+    - Order Id
+    - Order Item Id
+    - Order Item Cardprod Id
+    - Product Card Id
+    - Category Id
+    - Product Category Id
+    - Department Id
+    - Order Profit Per Order
+    - Order Item Total
+    - Order Item Product Price
+
+training:
+  random_state: 42
+  cv_folds: 3
+  n_jobs: 1
+  classification:
+    primary_metric: roc_auc
+    min_f1: 0.65
+    min_roc_auc: 0.70
+  regression:
+    primary_metric: mae
+    completed_only: true

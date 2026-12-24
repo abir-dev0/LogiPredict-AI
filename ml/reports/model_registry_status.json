@@ -1,0 +1,89 @@
+{
+  "updated_at": "2026-12-07T12:08:02.742190+00:00",
+  "tracking_uri": "sqlite:///C:/Users/AabirHachlafi/OneDrive - Ecole Marocaine des Sciences de l'Ing\u00e9nieur/Bureau/mlops project/mlflow.db",
+  "experiment_name": "logipredict-late-delivery",
+  "mlflow_run_id": "dc5f52a05bf24b4ab808ab9b3283e979",
+  "registered_model_name": "logipredict-late-delivery-classifier",
+  "current_model_version": "1",
+  "model_algorithm": "gradient_boosting",
+  "decision_threshold": 0.5236453680211987,
+  "status": "promoted",
+  "promotion_gate": {
+    "passed": true,
+    "criteria": {
+      "min_roc_auc": 0.7,
+      "min_f1": 0.65
+    },
+    "observed": {
+      "roc_auc": 0.774203791493537,
+      "f1_score": 0.6997876857749469
+    },
+    "reason": "Candidate meets all promotion thresholds."
+  },
+  "evaluation_metrics": {
+    "threshold": 0.5236453680211987,
+    "accuracy": 0.7206515058389674,
+    "precision": 0.8519241815048822,
+    "recall": 0.5937550040032026,
+    "f1_score": 0.6997876857749469,
+    "roc_auc": 0.774203791493537,
+    "pr_auc": 0.8378587796007692,
+    "confusion_matrix": {
+      "tn": 8999,
+      "fp": 1289,
+      "fn": 5074,
+      "tp": 7416
+    }
+  },
+  "regression_metrics": {
+    "mae": 0.9619595668970842,
+    "rmse": 1.2632285244321702,
+    "r2": 0.390650047351203
+  },
+  "shap_top_features": [
+    {
+      "feature": "Shipping Mode",
+      "mean_abs_shap": 1.271382355393383
+    },
+    {
+      "feature": "Days for shipment (scheduled)",
+      "mean_abs_shap": 0.7105631513116191
+    },
+    {
+      "feature": "Type",
+      "mean_abs_shap": 0.435133081210474
+    },
+    {
+      "feature": "order_hour",
+      "mean_abs_shap": 0.19711242065009743
+    },
+    {
+      "feature": "Order Country",
+      "mean_abs_shap": 0.07815438962613452
+    },
+    {
+      "feature": "Latitude",
+      "mean_abs_shap": 0.056446815364791035
+    },
+    {
+      "feature": "Longitude",
+      "mean_abs_shap": 0.04277681762115207
+    },
+    {
+      "feature": "Order Region",
+      "mean_abs_shap": 0.04176245818909459
+    },
+    {
+      "feature": "Customer State",
+      "mean_abs_shap": 0.029170594283018426
+    },
+    {
+      "feature": "Benefit per order",
+      "mean_abs_shap": 0.018545849795411014
+    }
+  ],
+  "artifact_uris": {
+    "classifier_model": "models:/m-a07ccff9165f4ea0a533465dc7e5730e",
+    "regressor_model": "models:/m-6c75cc1c5d6b458d933578b66eff69c3"
+  }
+}

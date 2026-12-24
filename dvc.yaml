@@ -1,0 +1,50 @@
+stages:
+  preprocess:
+    cmd: python -m ml.src.data.preprocess
+    deps:
+      - archive/DataCoSupplyChainDataset.csv
+      - ml/src/config.py
+      - ml/src/data/preprocess.py
+    params:
+      - data
+      - features
+    outs:
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+      - data/processed/orange_sample.csv
+      - data/processed/preprocess_summary.json
+
+  train:
+    cmd: python -m ml.src.models.train
+    deps:
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+      - ml/src/features/build_features.py
+      - ml/src/models/train.py
+      - ml/src/models/evaluate.py
+    params:
+      - training
+    outs:
+      - ml/models/late_delivery_classifier.joblib
+      - ml/models/delivery_duration_regressor.joblib
+    metrics:
+      - ml/reports/model_comparison.json:
+          cache: false
+    plots:
+      - ml/reports/classification_roc_pr_curves.png
+      - ml/reports/best_model_confusion_matrix.png
+
+  explain:
+    cmd: python -m ml.src.explainability.shap_explainer
+    deps:
+      - ml/models/late_delivery_classifier.joblib
+      - data/processed/test.parquet
+      - ml/src/explainability/shap_explainer.py
+    outs:
+      - ml/reports/shap_global_summary.json:
+          cache: false
+    plots:
+      - ml/reports/shap_global_importance.png
+      - ml/reports/shap_beeswarm.png
